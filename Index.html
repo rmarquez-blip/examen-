@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universo YA | Fantasía, Romance y Terror</title>
+    <style>
+        /* --- VARIABLES Y RESET --- */
+        :root {
+            --primary-color: #8e44ad;
+            --fantasy-color: #3498db;
+            --romance-color: #e84393;
+            --terror-color: #d63031;
+            --dark-color: #1e272e;
+            --light-color: #f5f6fa;
+            --card-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* --- ENCABEZADO Y NAVEGACIÓN --- */
+        header {
+            background-color: #ffffff;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- SECCIÓN HERO --- */
+        .hero {
+            background: linear-gradient(135deg, #2c3e50, var(--primary-color));
+            color: white;
+            padding: 8rem 2rem 5rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn-hero {
+            display: inline-block;
+            background-color: white;
+            color: var(--primary-color);
+            padding: 0.8rem 1.8rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-3px);
+        }
+
+        /* --- SECCIONES Y CONTENEDORES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        .title-fantasy::after { background-color: var(--fantasy-color); }
+        .title-romance::after { background-color: var(--romance-color); }
+        .title-terror::after { background-color: var(--terror-color); }
+
+        /* --- REJILLA DE LIBROS --- */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .book-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .book-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .book-tag {
+            align-self: flex-start;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 0.2rem 0.6rem;
+            border-radius: 10px;
+            color: white;
+            margin-bottom: 0.8rem;
+        }
+
+        .tag-fantasy { background-color: var(--fantasy-color); }
+        .tag-romance { background-color: var(--romance-color); }
+        .tag-terror { background-color: var(--terror-color); }
+
+        .book-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+            color: var(--dark-color);
+        }
+
+        .book-author {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+        }
+
+        .book-desc {
+            font-size: 0.95rem;
+            color: #57606f;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .book-link {
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+            padding: 0.6rem;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .link-fantasy { color: var(--fantasy-color); border-color: var(--fantasy-color); }
+        .link-fantasy:hover { background: var(--fantasy-color); color: white; }
+
+        .link-romance { color: var(--romance-color); border-color: var(--romance-color); }
+        .link-romance:hover { background: var(--romance-color); color: white; }
+
+        .link-terror { color: var(--terror-color); border-color: var(--terror-color); }
+        .link-terror:hover { background: var(--terror-color); color: white; }
+
+        /* --- PIE DE PÁGINA --- */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 3rem;
+        }
+
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVEGACIÓN -->
+    <header>
+        <nav>
+            <div class="logo">📚 Universo YA</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#fantasia">Fantasía</a></li>
+                <li><a href="#romance">Romance</a></li>
+                <li><a href="#terror">Terror</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN HERO -->
+    <section id="inicio" class="hero">
+        <h1>Lecturas para Jóvenes y Adolescentes</h1>
+        <p>Explora mundos mágicos, historias de amor inolvidables y misterios escalofriantes. Encuentra tu próxima gran aventura.</p>
+        <a href="#fantasia" class="btn-hero">Descubrir Libros</a>
+    </section>
+
+    <!-- SECCIÓN FANTASÍA -->
+    <section id="fantasia" class="container">
+        <h2 class="section-title title-fantasy">🔮 Fantasía y Magia</h2>
+        <div class="books-grid">
+            
+            <article class="book-card">
+                <img src="https://images.unsplash.com/photo-1514894780887-121968d00567?auto=format&fit=crop&q=80&w=500" alt="Fantasía" class="book-img">
+                <div class="book-content">
+                    <span class="book-tag tag-fantasy">Fantasía</span>
+                    <h3 class="book-title">Cazadores de Sombras</h3>
+                    <p class="book-author">Por Cassandra Clare</p>
+                    <p class="book-desc">Clary Fray descubre un mundo oculto lleno de demonios, nefilim y criaturas de la noche en la Nueva York contemporánea.</p>
+                    <a href="https://www.google.com/search?q=Cazadores+de+Sombras+Cassandra+Clare" target="_blank" class="book-link link-fantasy">Saber más</a>
+                </div>
+            </article>
+
+            <article class="book-card">
+                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&q=80&w=500" alt="Magia" class="book-img">
+                <div class="book-content">
+                    <span class="book-tag tag-fantasy">Fantasía Épica</span>
+                    <h3 class="book-title">Asesino de Brujas</h3>
+                    <p class="book-author">Por Shelby Mahurin</p>
+                    <p class="book-desc">Un cazador de brujas y una bruja se ven obligados a unirse en un matrimonio forzado en un reino lleno de magia y peligro.</p>
+                    <a href="https://www.google.com/search?q=Asesino+de+brujas+Shelby+Mahurin" target="_blank" class="book-link link-fantasy">Saber más</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN ROMANCE -->
+    <section id="romance" class="container">
+        <h2 class="section-title title-romance">💖 Romance Juvenil</h2>
+        <div class="books-grid">
+            
+            <article class="book-card">
+                <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&q=80&w=500" alt="Romance" class="book-img">
+                <div class="book-content">
+                    <span class="book-tag tag-romance">Romance</span>
+                    <h3 class="book-title">Antes de Diciembre</h3>
+                    <p class="book-author">Por Joana Marcús</p>
+                    <p class="book-desc">Una historia universitaria sobre el crecimiento personal, la superación y el amor que surge de las conexiones más inesperadas.</p>
+                    <a href="https://www.google.com/search?q=Antes+de+diciembre+Joana+Marcus" target="_blank" class="book-link link-romance">Saber más</a>
+                </div>
+            </article>
+
+            <article class="book-card">
+                <img src="https://images.unsplash.com/photo-1474552229289-006d5867b86d?auto=format&fit=crop&q=80&w=500" alt="Amor" class="book-img">
+                <div class="book-content">
+                    <span class="book-tag tag-romance">Emotivo</span>
+                    <h3 class="book-title">Nosotros en la Luna</h3>
+                    <p class="book-author">Por Alice Kellen</p>
+                    <p class="book-desc">Dos personas totalmente distintas cruzan sus caminos en París, iniciando una relación a distancia repleta de reflexiones y sentimientos.</p>
+                    <a href="https://www.google.com/search?q=Nosotros+en+la+luna+Alice+Kellen" target="_blank" class="book-link link-romance">Saber más</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN TERROR Y SUSPENSO -->
+    <section id="terror" class="container">
+        <h2 class="section-title title-terror">👻 Terror y Suspenso</h2>
+        <div class="books-grid">
+            
+            <article class="book-card">
+                <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&q=80&w=500" alt="Misterio" class="book-img">
+                <div class="book-content">
+                    <span class="book-tag tag-terror">Misterio / Thriller</span>
+                    <h3 class="book-title">Asesinato para Principiantes</h3>
+                    <p class="book-author">Por Holly Jackson</p>
+                    <p class="book-desc">Pip decide reabrir como proyecto escolar un caso de asesinato cerrado en su pueblo, descubriendo secretos que nadie quería revelar.</p>
+                    <a href="https://www.google.com/search?q=Asesinato+para+principiantes+Holly+Jackson" target="_blank" class="book-link link-terror">Saber más</a>
+                </div>
+            </article>
+
+            <article class="book-card">
+                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&q=80&w=500" alt="Terror" class="book-img">
+                <div class="book-content">
+                    <span class="book-tag tag-terror">Terror Juvenil</span>
+                    <h3 class="book-title">El Instituto</h3>
+                    <p class="book-author">Por Stephen King</p>
+                    <p class="book-desc">Un grupo de niños con talentos especiales son secuestrados y retenidos en una misteriosa institución con fines oscuros.</p>
+                    <a href="https://www.google.com/search?q=El+Instituto+Stephen+King" target="_blank" class="book-link link-terror">Saber más</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>&copy; 2026 Universo YA | Un sitio sobre literatura para adolescentes.</p>
+        <p>Publicado mediante <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.</p>
+    </footer>
+
+</body>
+</html>
